@@ -104,7 +104,7 @@ const Shop = () => {
           <div>
             <h3 className="font-bold mb-3">Filters</h3>
             <div className="mb-6">
-              <h4 className="font-semibold mb-2">CATEGORIES</h4>
+              <h4 className="font-semibold mb-2">productS</h4>
               <ul className="space-y-1 text-sm">
                 <li className="flex items-center">
                   <input type="checkbox" className="checkbox checkbox-xs mr-2" />
@@ -177,14 +177,14 @@ const Shop = () => {
             {products.map((product) => (
               <div key={product.id} className="card bg-base-100 shadow-sm border hover:shadow-md transition-shadow">
                 <figure className="px-4 pt-4">
-                  <Link href={`/products/${product.slug}`}>
+                  <Link href={`/product-detail?product=${encodeURIComponent(JSON.stringify(product))}`}>
                     <div className="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors">
-                      <span className="text-gray-500">Product Image</span>
+                      <span className="text-gray-500">product Image</span>
                     </div>
                   </Link>
                 </figure>
                 <div className="card-body p-4">
-                  <Link href={`/products/${product.slug}`}>
+                  <Link href={`/product-detail?product=${encodeURIComponent(JSON.stringify(product))}`}>
                     <h3 className="card-title text-sm font-semibold hover:text-blue-600 cursor-pointer">
                       {product.name}
                     </h3>
